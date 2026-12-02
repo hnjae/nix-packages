@@ -21,13 +21,13 @@
 }:
 let
   appId = "net.golbin.hop";
-  version = "0.5.4";
+  version = "0.5.6";
 
   src = fetchFromGitHub {
     owner = "golbin";
     repo = "hop";
     tag = "v${version}";
-    hash = "sha256-RRUg0PB7BqNzYsrjNs95gr/AET4QPo+vTL8G2FLJAeU=";
+    hash = "sha256-YLHZUdUURcT5GNB3IP56gBVer0s36SY20YJtvrO2Kfo=";
     fetchSubmodules = true;
   };
 
@@ -36,7 +36,7 @@ let
     inherit version src;
     pnpm = pnpm_10_latest;
     fetcherVersion = 4;
-    hash = "sha256-3KgFpwz12fODZreg2RqrXdjB6G6FjWsDka/LhlGYZ1U=";
+    hash = "sha256-/VW9OKWIhZaf9W2rtocHG+dpF3hW0mzPwe1iZYogNZQ=";
   };
 
   frontend = stdenv.mkDerivation {
@@ -70,7 +70,7 @@ rustPlatform.buildRustPackage {
 
   cargoRoot = "apps/desktop/src-tauri";
   buildAndTestSubdir = "apps/desktop/src-tauri";
-  cargoHash = "sha256-t3c6Gd86vYC2Bd1OT5dNG1F7yWjFEm0tNpreUc7btqk=";
+  cargoHash = "sha256-weC0bf5GvSSohUmSD0Kmsp+xwtIyzzh5zJmit0DuQxw=";
 
   nativeBuildInputs = [
     cargo-tauri.hook
