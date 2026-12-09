@@ -12,7 +12,7 @@
   nix-update-script,
   openssl,
   pkg-config,
-  pnpm_10_latest,
+  pnpm_10,
   pnpmConfigHook,
   rustPlatform,
   stdenv,
@@ -34,7 +34,7 @@ let
   pnpmDeps = fetchPnpmDeps {
     pname = "hop-studio-host";
     inherit version src;
-    pnpm = pnpm_10_latest;
+    pnpm = pnpm_10;
     fetcherVersion = 4;
     hash = "sha256-/VW9OKWIhZaf9W2rtocHG+dpF3hW0mzPwe1iZYogNZQ=";
   };
@@ -45,7 +45,7 @@ let
 
     nativeBuildInputs = [
       nodejs
-      pnpm_10_latest
+      pnpm_10
       pnpmConfigHook
     ];
 
