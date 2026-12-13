@@ -41,6 +41,7 @@
             codexbar-cli = ./codexbar-cli/package.nix;
             codexbar-desktop = ./codexbar-desktop/package.nix;
             codexbar-plasmoid = ./codexbar-plasmoid/package.nix;
+            hermes-desktop = ./hermes-desktop/package.nix;
             hop = ./hop/package.nix;
             libheif = ./libheif/package.nix;
             obsidian = ./obsidian/package.nix;
