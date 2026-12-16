@@ -8,7 +8,7 @@
   stdenv,
 }:
 let
-  version = "0.8.0";
+  version = "0.8.1";
   pluginId = "com.github.psimaker.codexbar";
 in
 stdenv.mkDerivation {
@@ -19,7 +19,7 @@ stdenv.mkDerivation {
     owner = "psimaker";
     repo = "codexbar-plasmoid";
     tag = "v${version}";
-    hash = "sha256-yLf1PxIYxOEDxCdixXRzH6CEuWOSIaRpLRl1YNNgm/A=";
+    hash = "sha256-9q8rKv8LjC+R4XEluUR0nnUpG/1Loo2t4S3yTReb+sk=";
   };
 
   dontConfigure = true;
