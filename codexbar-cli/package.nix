@@ -15,7 +15,7 @@
   which,
 }:
 let
-  version = "0.86.0";
+  version = "0.87.0";
 
   codexbar-cli-unwrapped = stdenv.mkDerivation {
     pname = "codexbar-cli-unwrapped";
@@ -27,7 +27,7 @@ let
         if stdenv.hostPlatform.isAarch64 then
           "sha256-oygcik7RgPY9axV77TMNKOS6bMn1riLHLK9PLAkRGwI="
         else
-          "sha256-3/3Kd+3kGeeH6q1U3YZ9oo+Z0qCM4ipNxnKjvVv+ohw=";
+          "sha256-QxnaWNET+BdI+xajbymoQdH4RxBtR3gDZycyF0JEKME=";
     };
 
     # The archive has no top-level directory and the first entry is the
