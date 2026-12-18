@@ -17,7 +17,7 @@
 }:
 let
   pname = "hermes-desktop";
-  version = "1.0.4";
+  version = "1.0.7";
 
   # electron-builder's appId/desktopName for the bundled Linux variant, and the
   # StartupWMClass upstream ships in the AppImage's own desktop entry.
@@ -27,11 +27,11 @@ let
   # so the object key carries `rc.<N>` beside the version: `rc.N` counts attempts
   # of the same version, not channel (see upstream scripts/releases/entrypoint.py).
   # It moves independently of the version, so the update script rewrites it.
-  attempt = "rc.5";
+  attempt = "rc.1";
 
   src = fetchurl {
     url = "https://hermes-assets.nousresearch.com/releases/tag/${attempt}-v${version}/HermesBundled-${version}-linux-x86_64.AppImage";
-    hash = "sha256-mX2joP0bkBZTdRF9rZx47CdiTRz6jgwPTW+maNthpho=";
+    hash = "sha256-HP8M98t+RycNWVTsGOjRMIavpFekHJuxrGsZjX8pHyk=";
   };
 
   desktopItem = makeDesktopItem {
