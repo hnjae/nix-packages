@@ -37,6 +37,7 @@
 
           packageFiles = {
             brave = ./brave/package.nix;
+            cc-safety-net = ./cc-safety-net/package.nix;
             cider = ./cider/package.nix;
             codexbar-cli = ./codexbar-cli/package.nix;
             codexbar-desktop = ./codexbar-desktop/package.nix;
