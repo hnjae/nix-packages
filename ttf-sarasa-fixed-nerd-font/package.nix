@@ -15,7 +15,7 @@ let
   # already had 64774 of the 65535 glyphs a TrueType font can hold, and J has
   # about 1300 more glyphs than K.
   patcherFlags = [
-    "--adjust-line-height"
+    "--adjust-line-height" # Rounds an odd line height up to an even one, to center the Powerline separators. It does not change the line spacing otherwise.
     "--careful"
     "--codicons"
     "--fontawesome"
