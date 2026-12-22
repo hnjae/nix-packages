@@ -56,7 +56,7 @@
             ttf-monoplex-cjk = ./ttf-monoplex-cjk/package.nix;
             ttf-monoplex-cjk-nerd-font = ./ttf-monoplex-cjk-nerd-font/package.nix;
             ttf-pretendard-gov-variable = ./ttf-pretendard-gov-variable/package.nix;
-            ttf-sarasa-fixed-k-nerd-font = ./ttf-sarasa-fixed-k-nerd-font/package.nix;
+            ttf-sarasa-fixed-nerd-font = ./ttf-sarasa-fixed-nerd-font/package.nix;
           };
 
           packages = lib.mapAttrs (_: packageFile: pkgs.callPackage packageFile { }) packageFiles;
