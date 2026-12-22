@@ -30,6 +30,9 @@ static-checks:
     typos
     rumdl check
 
+    ruff check
+    ty check
+
 [group('ci')]
 flake-check:
     nix --no-warn-dirty flake check

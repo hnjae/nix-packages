@@ -31,6 +31,27 @@ language = "system"
 entry = "typos"
 
 [[repos.hooks]]
+id = "ruff"
+name = "ruff check"
+language = "system"
+entry = "ruff check"
+files = '\.(py|pyi)$'
+stages = [
+  "pre-commit",
+]
+
+[[repos.hooks]]
+id = "ty"
+name = "ty check"
+language = "system"
+entry = "ty check"
+pass_filenames = false
+always_run = true
+stages = [
+  "manual",
+]
+
+[[repos.hooks]]
 id = "cog-verify"
 name = "cog verify"
 language = "system"

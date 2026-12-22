@@ -1,3 +1,5 @@
+#!/usr/bin/env python3
+
 # SPDX-License-Identifier: GPL-3.0-or-later
 # SPDX-FileCopyrightText: 2026 KIM Hyunjae
 
@@ -10,6 +12,7 @@ import math
 import re
 import sys
 from pathlib import Path
+from typing import Any
 
 from fontTools.ttLib import TTFont, newTable
 
@@ -32,7 +35,21 @@ ICONS = {
 }
 
 
-def rename(original, patched, nerd_fonts_version):
+def best_cmap(font: TTFont) -> dict[int, str]:
+    """Read the Unicode character map, or exit when the font has none.
+
+    Returns:
+        The glyph name of each code point.
+
+    """
+    cmap = font.getBestCmap()
+    if cmap is None:
+        sys.exit(f"{font['name'].getDebugName(4)}: no Unicode character map")
+    return cmap
+
+
+def rename(original: TTFont, patched: TTFont, nerd_fonts_version: str) -> None:
+    """Name the font after the original, with "Nerd Font" appended."""
     names = original["name"]
     for record in names.names:
         text = record.toUnicode()
@@ -44,15 +61,18 @@ def rename(original, patched, nerd_fonts_version):
     patched["name"] = names
 
 
-def fix_widths(original, patched):
+def fix_widths(original: TTFont, patched: TTFont) -> None:
+    """Keep half- and full-width text aligned at a 1:2 ratio."""
     # The icons skew the average, and terminals derive the cell width from it.
     patched["OS/2"].xAvgCharWidth = original["OS/2"].xAvgCharWidth
 
     # At odd sizes half of a full-width glyph is not a whole pixel, so rounding
     # each advance separately misaligns half- and full-width text.
     # <https://github.com/be5invis/Sarasa-Gothic/issues/108#issuecomment-517240248>
-    half_em = patched["head"].unitsPerEm / 2
-    hdmx = newTable("hdmx")
+    # Any: fontTools creates the fields of these tables at run time.
+    head: Any = patched["head"]
+    half_em = head.unitsPerEm / 2
+    hdmx: Any = newTable("hdmx")
     hdmx.hdmx = {
         ppem: {
             glyph: math.ceil(advance / half_em) * math.ceil(ppem / 2)
@@ -61,25 +81,33 @@ def fix_widths(original, patched):
         for ppem in range(11, 49, 2)
     }
     patched["hdmx"] = hdmx
-    patched["head"].flags |= INSTRUCTIONS_MAY_ALTER_ADVANCE_WIDTH
+    head.flags |= INSTRUCTIONS_MAY_ALTER_ADVANCE_WIDTH
 
 
-def check(original, path):
+def check(original: TTFont, path: Path) -> None:
+    """Exit with an error when the font at path is not fit to install."""
     font = TTFont(path)
-    cmap = font.getBestCmap()
+    cmap = best_cmap(font)
+    head: Any = font["head"]
     family = font["name"].getBestFamilyName()
     problems = []
 
     if not re.fullmatch(r"Sarasa Fixed [JK] Nerd Font", family):
         problems.append(f"unexpected family name: {family}")
 
-    half_em = font["head"].unitsPerEm // 2
-    for char, expected in {"A": half_em, "한": 2 * half_em, "漢": 2 * half_em}.items():
+    half_em = head.unitsPerEm // 2
+    for char, expected in {
+        "A": half_em,
+        "한": 2 * half_em,
+        "漢": 2 * half_em,
+    }.items():
         advance = font["hmtx"][cmap[ord(char)]][0]
         if advance != expected:
-            problems.append(f"{char} is {advance} units wide, expected {expected}")
+            problems.append(
+                f"{char} is {advance} units wide, expected {expected}"
+            )
 
-    lost = original.getBestCmap().keys() - cmap.keys()
+    lost = best_cmap(original).keys() - cmap.keys()
     if lost:
         problems.append(f"{len(lost)} characters of the original are missing")
 
@@ -93,7 +121,8 @@ def check(original, path):
         sys.exit("\n".join(f"{path.name}: {problem}" for problem in problems))
 
 
-def main():
+def main() -> None:
+    """Finalize the one font that PATCHED_DIR holds."""
     original_path, patched_dir, output_dir = map(Path, sys.argv[1:4])
     [patched_path] = patched_dir.glob("*.ttf")
     output = output_dir / original_path.name.replace("-", "NerdFont-", 1)

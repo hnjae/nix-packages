@@ -65,6 +65,7 @@
             biome
             just
             nixfmt
+            ruff
             rumdl
             shellcheck
             shellharden
@@ -98,7 +99,9 @@
                 pkgs.jq
                 pkgs.nixd
                 pkgs.prek
+                pkgs.python3Packages.fonttools # imported by finalize.py; ty resolves it
                 pkgs.statix
+                pkgs.ty
                 pkgs.typos
                 pkgs.vulnix
               ]
