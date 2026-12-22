@@ -81,7 +81,7 @@ let
     inherit version;
     executableName = "codexbar";
 
-    targetPkgs = pkgs: [
+    targetPkgs = _: [
       codexbar-cli-unwrapped
       curl
       lsof

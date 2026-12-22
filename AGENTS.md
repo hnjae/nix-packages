@@ -11,7 +11,8 @@
 
 - `nix flake show` shows exported flake outputs.
 - `prek run --hook-stage pre-commit --all-files` runs the formatter and pre-commit suite.
-- `nix flake check --impure --no-write-lock-file` is the required validation and matches CI.
+- `nix develop --command just ci` is the required validation and matches CI: it runs every lint hook, then `nix flake check`.
+- `nix build .#<package>` builds a package. Run it for every package you change: `nix flake check` builds only the `checks` outputs and evaluates `packages` without building them, so CI does not catch a build failure.
 
 ## Coding Style & Naming Conventions
 
@@ -32,7 +33,7 @@
 
 ## Testing Guidelines
 
-- There is no separate unit-test suite; run `nix flake check` for required validation.
+- There is no separate unit-test suite; run the required validation and build the packages you change, as described above.
 
 ## Commit & Pull Request Guidelines
 
