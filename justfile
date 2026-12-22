@@ -2,8 +2,8 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # SPDX-FileCopyrightText: 2026 KIM Hyunjae
 
-set fallback
 set unstable
+set lazy
 
 root := justfile_directory()
 
@@ -20,7 +20,11 @@ format:
 lint-fix:
     deadnix --edit
 
-alias lint := static-checks
+[group('ci')]
+lint: static-checks
+    prek validate-config prek.toml
+    prek run --all-files
+    prek run --all-files --hook-stage manual
 
 [group('ci')]
 static-checks:
@@ -39,6 +43,9 @@ flake-check:
 
 [group('ci')]
 check: static-checks flake-check
+
+[group('ci')]
+ci: lint flake-check
 
 [group('ci')]
 dispatch-flake-update:

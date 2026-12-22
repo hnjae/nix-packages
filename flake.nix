@@ -63,6 +63,7 @@
 
           formatters = with pkgs; [
             biome
+            git
             just
             nixfmt
             ruff
@@ -98,12 +99,13 @@
                 pkgs.gh
                 pkgs.jq
                 pkgs.nixd
+                pkgs.nixf-diagnose
                 pkgs.prek
                 pkgs.python3Packages.fonttools # imported by finalize.py; ty resolves it
+                pkgs.reuse
                 pkgs.statix
                 pkgs.ty
                 pkgs.typos
-                pkgs.vulnix
               ]
               ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
                 pkgs.dpkg
@@ -113,9 +115,10 @@
                 pkgs.xwininfo
               ];
 
-            shellHook = ''
-              prek install --quiet
-            '';
+            shellHook = # sh
+              ''
+                prek install --force --quiet
+              '';
           };
 
           checks.format =
@@ -127,6 +130,8 @@
                 cp -r ${./.} work
                 chmod -R u+w work
                 cd work
+                git init -q
+                git add -A
                 export HOME="$TMPDIR"
                 treefmt --ci
                 typos

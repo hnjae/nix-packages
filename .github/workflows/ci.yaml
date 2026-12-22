@@ -22,7 +22,7 @@ jobs:
         with:
           extra-conf: |
             experimental-features = nix-command flakes
-      - name: Run flake check
+      - name: Run just ci
         env:
           NIXPKGS_ALLOW_UNFREE: "1"
-        run: nix flake check --impure --no-write-lock-file
+        run: nix develop --command just ci

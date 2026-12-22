@@ -1,62 +1,79 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # SPDX-FileCopyrightText: 2026 KIM Hyunjae
 
+tree-root-file = "treefmt.toml"
+walk = "git"
+excludes = ["*.lock"]
+
 [formatter.nixfmt]
 command = "nixfmt"
-includes = [
-  "*.nix",
-]
-
-[formatter.rumdl]
-command = "rumdl"
-options = [
-  "fmt",
-]
-includes = [
-  "*.md",
-]
+includes = ["*.nix"]
 
 [formatter.taplo]
 command = "taplo"
-options = [
-  "format",
-]
-includes = [
-  "*.toml",
-]
+options = ["fmt"]
+includes = ["*.toml"]
 
 [formatter.yamlfmt]
 command = "yamlfmt"
-includes = [
-  "*.yaml",
-  "*.yml",
-]
+options = ["-conf", "yamlfmt.yaml"]
+includes = ["*.yaml", "*.yml"]
 
 [formatter.just]
-command = "bash"
-options = [
-  "-euc",
-  '''
-  for file in "$@"; do
-    just --fmt --unstable --justfile "$file"
-  done
-  ''',
-  "--",
-]
+command = "just"
+options = ["--unstable", "--fmt", "--justfile"]
 includes = [
   "justfile",
   ".justfile",
+  "**/justfile",
+  "**/.justfile",
   "*.just",
   "*.justfile",
 ]
+no-positional-arg-support = true
+
+[formatter.rumdl]
+command = "rumdl"
+options = ["fmt"]
+includes = ["*.md", "*.markdown"]
+
+[formatter.shellharden]
+command = "shellharden"
+options = ["--replace"]
+includes = [
+  "*.sh",
+  "*.bash",
+  ".envrc",
+  ".envrc.*",
+  ".env",
+  ".env.*",
+  "**/.envrc",
+  "**/.envrc.*",
+  "**/.env",
+  "**/.env.*",
+]
+priority = 10
+
+[formatter.shfmt]
+command = "shfmt"
+options = ["-w"]
+includes = [
+  "*.sh",
+  "*.bash",
+  ".envrc",
+  ".envrc.*",
+  ".env",
+  ".env.*",
+  "**/.envrc",
+  "**/.envrc.*",
+  "**/.env",
+  "**/.env.*",
+]
+priority = 30
 
 [formatter.biome]
 command = "biome"
-options = [
-  "check",
-  "--write",
-  "--no-errors-on-unmatched",
-]
+options = ["check", "--write", "--no-errors-on-unmatched"]
 includes = [
   "*.js",
   "*.mjs",
@@ -71,49 +88,14 @@ includes = [
   "*.css",
 ]
 
-[formatter.shell-fmt]
-command = "bash"
-options = [
-  "-euc",
-  '''
-  for file in "$@"; do
-    shellharden --replace "$file"
-    shellcheck "$file"
-    shfmt --indent 4 --simplify --write "$file"
-  done
-  ''',
-  "--",
-]
-includes = [
-  "*.sh",
-  "*.bash",
-  ".envrc*",
-  ".env*",
-  ".profile",
-]
-
 [formatter.ruff-isort]
 command = "ruff"
-options = [
-  "check",
-  "--select",
-  "I",
-  "--fix",
-  "--quiet",
-]
-includes = [
-  "*.py",
-  "*.pyi",
-]
+options = ["check", "--select", "I", "--fix", "--quiet"]
+includes = ["*.py", "*.pyi"]
 priority = 10
 
 [formatter.ruff]
 command = "ruff"
-options = [
-  "format",
-]
-includes = [
-  "*.py",
-  "*.pyi",
-]
+options = ["format"]
+includes = ["*.py", "*.pyi"]
 priority = 20

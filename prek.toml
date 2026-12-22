@@ -1,61 +1,31 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # SPDX-FileCopyrightText: 2026 KIM Hyunjae
 
-default_install_hook_types = [
-  "pre-commit",
-  "commit-msg",
-]
+default_install_hook_types = ["pre-commit", "commit-msg"]
+default_stages = ["pre-commit"]
+exclude = '\.lock$'
 
 [[repos]]
 repo = "builtin"
 hooks = [
   { id = "trailing-whitespace" },
+  { id = "end-of-file-fixer" },
   { id = "check-added-large-files" },
   { id = "detect-private-key", types = ["text"] },
 ]
 
 [[repos]]
 repo = "local"
-
-[[repos.hooks]]
-id = "treefmt"
-name = "treefmt"
-language = "system"
-entry = "treefmt"
-pass_filenames = false
-
-[[repos.hooks]]
-id = "typos"
-name = "typos"
-language = "system"
-entry = "typos"
-
-[[repos.hooks]]
-id = "ruff"
-name = "ruff check"
-language = "system"
-entry = "ruff check"
-files = '\.(py|pyi)$'
-stages = [
-  "pre-commit",
-]
-
-[[repos.hooks]]
-id = "ty"
-name = "ty check"
-language = "system"
-entry = "ty check"
-pass_filenames = false
-always_run = true
-stages = [
-  "manual",
-]
-
-[[repos.hooks]]
-id = "cog-verify"
-name = "cog verify"
-language = "system"
-entry = "cog verify --file"
-stages = [
-  "commit-msg",
+hooks = [
+  { id = "treefmt", name = "treefmt", entry = "treefmt --fail-on-change --no-cache", language = "system", require_serial = true },
+  { id = "typos", name = "typos", entry = "typos --force-exclude", language = "system", types = ["text"] },
+  { id = "deadnix", name = "deadnix", entry = "deadnix --fail", language = "system", files = '\.nix$' },
+  { id = "statix", name = "statix", entry = "sh -c 'for file; do statix check --format errfmt \"$file\" || exit $?; done' statix", language = "system", files = '\.nix$' },
+  { id = "nixf-diagnose", name = "nixf-diagnose", entry = "nixf-diagnose", language = "system", files = '\.nix$' },
+  { id = "rumdl", name = "rumdl", entry = "rumdl check", language = "system", files = '\.(md|markdown)$', require_serial = true },
+  { id = "shellcheck", name = "shellcheck", entry = "shellcheck", language = "system", files = '(^|/)([^/]*\.(sh|bash)|\.env(rc)?(\.[^/]*)?)$' },
+  { id = "reuse", name = "reuse lint", entry = "reuse lint", language = "system", pass_filenames = false, always_run = true },
+  { id = "ruff", name = "ruff check", entry = "ruff check", language = "system", files = '\.(py|pyi)$' },
+  { id = "ty", name = "ty check", entry = "ty check", language = "system", pass_filenames = false, always_run = true, stages = ["manual"] },
+  { id = "cog-verify", name = "cog verify", entry = "cog verify --file", language = "system", stages = ["commit-msg"] },
 ]
