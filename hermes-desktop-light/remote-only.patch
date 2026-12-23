@@ -1,0 +1,92 @@
+SPDX-License-Identifier: GPL-3.0-or-later
+SPDX-FileCopyrightText: 2026 KIM Hyunjae
+
+As of v1.0.8 the light variant still starts a Hermes runtime it finds on this
+computer, and offers to download and install one when it finds none. Refuse both
+and drop the install card from the first-run screen.
+
+Remove once a release includes
+https://github.com/NousResearch/hermes-agent/pull/172094 and light no longer
+starts or installs a local runtime by itself.
+
+diff --git i/apps/desktop/electron/main.ts w/apps/desktop/electron/main.ts
+index 6d5a5d3..d20b96a 100644
+--- i/apps/desktop/electron/main.ts
++++ w/apps/desktop/electron/main.ts
+@@ -4681,6 +4681,24 @@ async function resolveHermesBackend(backendArgs: string[], progress?: typeof adv
+     }
+   }
+
++  // Light is remote-only: a runtime found on this computer must not be started.
++  if (isLightVariant()) {
++    return {
++      kind: 'bootstrap-needed',
++      label: 'Hermes Light has no local runtime',
++      command: null,
++      args: backendArgs,
++      bootstrap: true,
++      env: {},
++      shell: false,
++      activeRoot: ACTIVE_HERMES_ROOT,
++      installStamp: INSTALL_STAMP,
++      isPackaged: IS_PACKAGED,
++      platform: process.platform,
++      local: 'none'
++    }
++  }
++
+   // 1. Explicit override -- HERMES_DESKTOP_HERMES_ROOT points at a developer
+   //    checkout. Honour it as-is (no bootstrap; the user is driving).
+   const overrideRoot: string | undefined =
+@@ -4893,6 +4911,11 @@ async function ensureRuntime(
+     throw bundledError
+   }
+
++  // Not latched as a bootstrapFailure: connecting to a remote must still work afterwards.
++  if (backend.kind === 'bootstrap-needed' && isLightVariant()) {
++    throw new Error('Hermes Light cannot run Hermes on this computer. Connect it to a remote Hermes gateway.')
++  }
++
+   if (backend.kind === 'bootstrap-needed') {
+     getFirstRunSetupGate().refuseReinstallAfterReady(backend, bootstrapRepairRequested)
+     rememberLog('[bootstrap] no Hermes install found; starting first-launch bootstrap')
+diff --git i/apps/desktop/src/components/desktop-install-overlay.tsx w/apps/desktop/src/components/desktop-install-overlay.tsx
+index c6f77da..24fa742 100644
+--- i/apps/desktop/src/components/desktop-install-overlay.tsx
++++ w/apps/desktop/src/components/desktop-install-overlay.tsx
+@@ -453,7 +453,7 @@ export function DesktopInstallOverlay({ enabled = true }: DesktopInstallOverlayP
+             <div className="min-w-0">
+               <h2 className="text-xl font-semibold tracking-tight">{copy.setupChoiceTitle}</h2>
+               <p className="mt-1.5 text-sm text-muted-foreground">
+-                {localState === 'none' ? copy.setupChoiceDesc : copy.setupChoiceDescLocal}
++                {localState === 'none' ? copy.remoteSetupDesc : copy.setupChoiceDescLocal}
+               </p>
+             </div>
+           </div>
+@@ -471,7 +471,7 @@ export function DesktopInstallOverlay({ enabled = true }: DesktopInstallOverlayP
+               <p className="mt-2 text-sm leading-5 text-muted-foreground">{copy.connectExistingDesc}</p>
+             </button>
+
+-            <button
++            {localState === 'none' ? null : <button
+               className="rounded-lg border border-(--ui-stroke-tertiary) bg-(--ui-bg-quinary) p-4 text-left transition hover:bg-(--chrome-action-hover) disabled:cursor-not-allowed disabled:opacity-60"
+               disabled={localStarting}
+               onClick={async () => {
+@@ -500,7 +500,7 @@ export function DesktopInstallOverlay({ enabled = true }: DesktopInstallOverlayP
+                 <span>{copy[localPres.title]}</span>
+               </div>
+               <p className="mt-2 text-sm leading-5 text-muted-foreground">{copy[localPres.desc]}</p>
+-            </button>
++            </button>}
+           </div>
+
+           {localStartError ? (
+@@ -510,7 +510,7 @@ export function DesktopInstallOverlay({ enabled = true }: DesktopInstallOverlayP
+             </div>
+           ) : null}
+
+-          {localPres.showInstallTo ? (
++          {localPres.showInstallTo && localState !== 'none' ? (
+             <div className="mt-6 text-xs text-muted-foreground">
+               {copy.installTo}{' '}
+               <code className="font-mono text-(--ui-text-secondary)">{state.setupChoice.activeRoot}</code>

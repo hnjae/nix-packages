@@ -43,6 +43,7 @@
             codexbar-desktop = ./codexbar-desktop/package.nix;
             codexbar-plasmoid = ./codexbar-plasmoid/package.nix;
             hermes-desktop = ./hermes-desktop/package.nix;
+            hermes-desktop-light = ./hermes-desktop-light/package.nix;
             hop = ./hop/package.nix;
             libheif = ./libheif/package.nix;
             obsidian = ./obsidian/package.nix;
@@ -121,22 +122,29 @@
               '';
           };
 
-          checks.format =
-            pkgs.runCommandLocal "format-check"
-              {
-                nativeBuildInputs = formatters ++ [ pkgs.typos ];
-              }
-              ''
-                cp -r ${./.} work
-                chmod -R u+w work
-                cd work
-                git init -q
-                git add -A
-                export HOME="$TMPDIR"
-                treefmt --ci
-                typos
-                touch "$out"
-              '';
+          checks = {
+            format =
+              pkgs.runCommandLocal "format-check"
+                {
+                  nativeBuildInputs = formatters ++ [ pkgs.typos ];
+                }
+                ''
+                  cp -r ${./.} work
+                  chmod -R u+w work
+                  cd work
+                  git init -q
+                  git add -A
+                  export HOME="$TMPDIR"
+                  treefmt --ci
+                  typos
+                  touch "$out"
+                '';
+          }
+          # Built here so that a pull request cannot merge while remote-only.patch
+          # conflicts with upstream.
+          // lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
+            inherit (packages) hermes-desktop-light;
+          };
         };
     };
 }
