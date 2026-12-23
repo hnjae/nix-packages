@@ -12,7 +12,7 @@
 - `nix flake show` shows exported flake outputs.
 - `prek run --hook-stage pre-commit --all-files` runs the formatter and pre-commit suite.
 - `nix develop --command just ci` is the required validation and matches CI: it runs every lint hook, then `nix flake check`.
-- `nix build .#<package>` builds a package. Run it for every package you change: `nix flake check` builds only the `checks` outputs and evaluates `packages` without building them, so CI does not catch a build failure.
+- `nix build .#<package>` builds a package. Run it for every package you change: `nix flake check` builds only the `checks` outputs and evaluates `packages` without building them, so CI does not catch a build failure. The exception is `hermes-desktop-light`, which is also in `checks` because its patch can conflict with upstream.
 
 ## Coding Style & Naming Conventions
 
