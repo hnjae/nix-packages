@@ -12,13 +12,13 @@
   writableTmpDirAsHomeHook,
 }:
 let
-  version = "2.10.3";
+  version = "2.11.1";
 
   src = fetchFromGitHub {
     owner = "kenryu42";
     repo = "cc-safety-net";
     tag = "v${version}";
-    hash = "sha256-ARTV9PYft6iUND2dSlc+i8OB0yxMVUgr1NbkttQwlwI=";
+    hash = "sha256-SeOVVYAxKSpbBuRulrd+zcSC+ZlaNnBCcRcwaCTSayU=";
   };
 
   nodeModules = stdenvNoCC.mkDerivation {
@@ -65,7 +65,7 @@ let
       runHook postInstall
     '';
 
-    outputHash = "sha256-Vq2FAWuNwscFhMTibws4b/YHi/OSp4epM/LtNubaHss=";
+    outputHash = "sha256-8Kl2QMYJDmBAzIsRjYtt3/jkZABs9Z6yXvUMvFYbjOQ=";
     outputHashAlgo = "sha256";
     outputHashMode = "recursive";
   };
