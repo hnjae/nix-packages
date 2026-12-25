@@ -11,13 +11,13 @@
   stdenv,
 }:
 let
-  version = "0.88.0";
+  version = "0.88.3";
   appId = "com.steipete.CodexBar";
   src = fetchFromGitHub {
     owner = "steipete";
     repo = "CodexBar";
     tag = "v${version}";
-    hash = "sha256-9PYoEaoR6e6/Sswrsz/ZR4iCKLsiiQqaGZzMMII6N04=";
+    hash = "sha256-ftmRndAR9x0LxrrGPOQ7enm8lEsVRA/VR+V473r62qk=";
   };
 
   # Mirrors the launcher upstream install.py writes. Exec resolves through
