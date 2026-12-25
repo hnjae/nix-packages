@@ -42,6 +42,7 @@
             codexbar-cli = ./codexbar-cli/package.nix;
             codexbar-desktop = ./codexbar-desktop/package.nix;
             codexbar-plasmoid = ./codexbar-plasmoid/package.nix;
+            dsh-tui = ./dsh-tui/package.nix;
             hermes-desktop = ./hermes-desktop/package.nix;
             hermes-desktop-light = ./hermes-desktop-light/package.nix;
             hop = ./hop/package.nix;
