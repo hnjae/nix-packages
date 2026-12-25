@@ -19,13 +19,3 @@ nix profile add 'git+ssh://git@github.com/hnjae/nix-packages#brave'
 ```
 
 Unfree packages such as `obsidian` install the same way: the flake already allows unfree packages.
-
-## Development
-
-Enter the development shell and run the repository checks with:
-
-```sh
-nix develop
-prek run --hook-stage pre-commit --all-files
-nix flake check --impure --no-write-lock-file
-```
