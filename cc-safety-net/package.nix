@@ -114,6 +114,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     package="$out/lib/node_modules/cc-safety-net"
     mkdir -p "$package" "$out/bin"
     cp -R dist package.json "$package/"
+    find "$package/dist" -type d -empty -delete
     chmod +x "$package/dist/bin/cc-safety-net.js"
     ln -s ../lib/node_modules/cc-safety-net/dist/bin/cc-safety-net.js "$out/bin/cc-safety-net"
     ln -s cc-safety-net "$out/bin/ccsn"
@@ -138,6 +139,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     changelog = "https://github.com/kenryu42/cc-safety-net/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.mit;
     mainProgram = "cc-safety-net";
-    inherit (nodejs-slim.meta) platforms;
+    inherit (bun.meta) platforms;
   };
 })
