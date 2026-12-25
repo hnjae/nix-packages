@@ -17,7 +17,7 @@
 }:
 let
   pname = "hermes-desktop";
-  version = "1.0.8";
+  version = "1.1.1";
 
   # electron-builder's appId/desktopName for the bundled Linux variant, and the
   # StartupWMClass upstream ships in the AppImage's own desktop entry.
@@ -31,7 +31,7 @@ let
 
   src = fetchurl {
     url = "https://hermes-assets.nousresearch.com/releases/tag/${attempt}-v${version}/HermesBundled-${version}-linux-x86_64.AppImage";
-    hash = "sha256-GPwwDhj+7xYwWtUgO40Df3BzMRyiFQYPuKcdPwKJt/A=";
+    hash = "sha256-bqwJOCKc9gWgIemCOgxxYTOhAeSYjw8ODBLjyBWMY88=";
   };
 
   desktopItem = makeDesktopItem {
