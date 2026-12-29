@@ -19,14 +19,14 @@ let
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "dsh-tui";
-  version = "0.21.4";
+  version = "0.22.2";
 
   # Installs the global launcher. The launcher bootstraps its per-user profile
   # copy through `dsh plugin` on first run; `dsh` comes from the user's
   # installation on PATH and that bootstrap needs network access.
   src = fetchurl {
     url = "https://registry.npmjs.org/@deepseek-harness-tui/dsh-tui/-/dsh-tui-${finalAttrs.version}.tgz";
-    hash = "sha256-AYeKO6ZXp30MgFIgqmWfa3a+zwDAvm7Yr6lwQY3RQMs=";
+    hash = "sha256-kr/bBpqo2sRAy+D2D0cwTC7nkzcbiJ900oZ52QKew+s=";
   };
 
   nativeBuildInputs = [ makeWrapper ];
