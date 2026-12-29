@@ -12,13 +12,13 @@
   writableTmpDirAsHomeHook,
 }:
 let
-  version = "2.11.1";
+  version = "2.12.7";
 
   src = fetchFromGitHub {
     owner = "kenryu42";
     repo = "cc-safety-net";
     tag = "v${version}";
-    hash = "sha256-SeOVVYAxKSpbBuRulrd+zcSC+ZlaNnBCcRcwaCTSayU=";
+    hash = "sha256-QtzA5eoVZv7Nri7JWFwERRwKg9jf1J8gw5W2OI7aet0=";
   };
 
   nodeModules = stdenvNoCC.mkDerivation {
