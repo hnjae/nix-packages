@@ -51,13 +51,13 @@ stdenv.mkDerivation (
   in
   {
     pname = "hermes-desktop-light";
-    version = "1.1.1";
+    version = "1.1.2";
 
     src = fetchFromGitHub {
       owner = "NousResearch";
       repo = "hermes-agent";
       tag = "v${finalAttrs.version}";
-      hash = "sha256-bak/RxrGK/Kq12yJQ5s3ACrW9XU5UsEUtqtFP8Y/PLs=";
+      hash = "sha256-XCBqNsk+4Y9HlsLNSWeb9/q1qowRrdt6BlAjhZlBXZU=";
     };
 
     patches = [ ./remote-only.patch ];
