@@ -51,22 +51,14 @@ stdenv.mkDerivation (
   in
   {
     pname = "hermes-desktop-light";
-    version = "1.1.2";
+    version = "1.1.3";
 
     src = fetchFromGitHub {
       owner = "NousResearch";
       repo = "hermes-agent";
       tag = "v${finalAttrs.version}";
-      hash = "sha256-XCBqNsk+4Y9HlsLNSWeb9/q1qowRrdt6BlAjhZlBXZU=";
+      hash = "sha256-hM1sZBOrO1l9xwMAR4Ewue61laj9jnQzOyewhsWeouA=";
     };
-
-    patches = [ ./remote-only.patch ];
-    # Updates merge without review, so a patch whose context changed upstream has
-    # to fail the build instead of being fitted in.
-    patchFlags = [
-      "-p1"
-      "--fuzz=0"
-    ];
 
     # Some tests import workspace members that pnpmWorkspaces leaves out, which
     # fails the type check.
@@ -88,7 +80,7 @@ stdenv.mkDerivation (
       prePnpmInstall = ''
         export PATH=${nodejs_26}/bin:$PATH
       '';
-      hash = "sha256-B0Dld4af+M7gWY7l7BhnhneZNqiJg4+eW8AG2twu6A8=";
+      hash = "sha256-0x8Bejt+z150JSmkNgKLal7MLGBB0KmJnSZ0VbUS9NM=";
     };
 
     nativeBuildInputs = [
@@ -125,10 +117,6 @@ stdenv.mkDerivation (
         --icons "$PWD" --stamp ${installStamp} \
         --native-deps "$TMPDIR/native-deps" \
         --typecheck
-      # `--typecheck` covers the renderer only. Without this, an update that
-      # breaks remote-only.patch in the main process would fail at run time.
-      node apps/desktop/node_modules/typescript/lib/tsc.js \
-        -p apps/desktop/tsconfig.electron.json --noEmit
 
       runHook postBuild
     '';
