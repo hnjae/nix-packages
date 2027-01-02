@@ -122,8 +122,8 @@ stdenv.mkDerivation (
     '';
 
     # Electron takes the version and the Wayland app id from package.json.
-    # `productName` stays "Hermes" as in upstream's own light build, because it
-    # names the user data directory.
+    # The user data directory does not follow `productName`: the light variant
+    # pins it to `HermesLight` itself.
     installPhase = ''
       runHook preInstall
 
