@@ -140,11 +140,6 @@
                   typos
                   touch "$out"
                 '';
-          }
-          # Built here so that a pull request cannot merge while remote-only.patch
-          # conflicts with upstream.
-          // lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
-            inherit (packages) hermes-desktop-light;
           };
         };
     };
