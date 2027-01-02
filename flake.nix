@@ -56,7 +56,6 @@
             ttf-dmca-sans-serif = ./ttf-dmca-sans-serif/package.nix;
             ttf-freesentation = ./ttf-freesentation/package.nix;
             ttf-hcr = ./ttf-hcr/package.nix;
-            ttf-monoplex-cjk = ./ttf-monoplex-cjk/package.nix;
             ttf-monoplex-cjk-nerd-font = ./ttf-monoplex-cjk-nerd-font/package.nix;
             ttf-pretendard-gov-variable = ./ttf-pretendard-gov-variable/package.nix;
             ttf-sarasa-fixed-nerd-font = ./ttf-sarasa-fixed-nerd-font/package.nix;
